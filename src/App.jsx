@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
+import ScrollManager from './components/ScrollManager'
 import {
   AboutPage,
   ContentCategoryPage,
@@ -57,6 +58,7 @@ const devAdminRoutes = import.meta.env.DEV
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollManager />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/about" element={<AboutPage />} />
