@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "capture:nasinsa": "node scripts/capture.cjs",
+    "capture:pdf": "node scripts/capture.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",
@@ -29,6 +31,8 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "pdfkit": "^0.19.1",
+    "playwright": "^1.61.1",
     "vite": "^8.0.12"
   }
 }

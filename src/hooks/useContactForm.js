@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { supabase } from '../lib/supabase'
-const INIT = { name:'', phone:'', service_type:'', message:'' }
+const INIT = { name:'', phone:'', service_type:'', message:'', consent:false }
 export function useContactForm() {
   const [formData, setFormData] = useState(INIT)
   const [loading, setLoading] = useState(false)
@@ -20,18 +19,11 @@ export function useContactForm() {
     if (!/^0[0-9]{8,10}$/.test(phoneClean)) {
       setError('올바른 연락처 형식으로 입력해주세요.'); setLoading(false); return
     }
-    try {
-      const { error: dbError } = await supabase.from('contacts').insert([{
-        name: formData.name.trim(), phone: formData.phone.trim(),
-        service_type: formData.service_type || '기타',
-        message: formData.message.trim(), status: '신규',
-      }])
-      if (dbError) throw dbError
-      setSuccess(true); setFormData(INIT)
-    } catch (err) {
-      console.error('[ContactForm]', err)
-      setError('문의 등록 중 오류가 발생했습니다. 잠시 후 다시 시도하거나 전화로 연락해 주세요.')
-    } finally { setLoading(false) }
+    if (!formData.consent) {
+      setError('개인정보 수집·이용 동의가 필요합니다.'); setLoading(false); return
+    }
+    setError('현재 상담 접수는 운영 승인이 완료되지 않아 저장되지 않습니다.')
+    setLoading(false)
   }
   return { formData, loading, success, error, handleChange, handleSubmit, resetSuccess:()=>setSuccess(false) }
 }

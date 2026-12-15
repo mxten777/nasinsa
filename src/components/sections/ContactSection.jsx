@@ -20,7 +20,7 @@ export default function ContactSection() {
         <ScrollReveal className="text-center mb-14">
           <p className="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-3">무료 상담 신청</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">지금 바로 전문가와 상담하세요</h2>
-          <p className="text-white/50 max-w-xl mx-auto">24시간 이내 담당 행정사가 직접 연락드립니다</p>
+          <p className="text-white/50 max-w-xl mx-auto">운영 승인 전에는 상담 내용이 저장되거나 전송되지 않습니다.</p>
         </ScrollReveal>
 
         <div className="grid lg:grid-cols-5 gap-10">
@@ -52,7 +52,7 @@ export default function ContactSection() {
                       <CheckCircle size={32} className="text-green-400" />
                     </div>
                     <h3 className="text-xl font-bold text-white mb-3">상담 신청이 접수되었습니다!</h3>
-                    <p className="text-white/50 mb-6 text-sm">24시간 이내 담당 행정사가 연락드립니다.</p>
+                    <p className="text-white/50 mb-6 text-sm">이 화면은 실제 접수 상태가 아니며 데이터를 저장하지 않습니다.</p>
                     <button onClick={resetSuccess} className="btn-gold">추가 상담 신청</button>
                   </motion.div>
                 ) : (
