@@ -3,7 +3,7 @@ import { MapPin, Phone, Clock, Mail, ExternalLink, Navigation } from 'lucide-rea
 import { COMPANY } from '../../constants/contact'
 
 const LOCATION_INFO = [
-  { icon: MapPin, label: '주소',     value: `경기도 수원시 권선구\n서둔로 193, 201호` },
+  { icon: MapPin, label: '주소',     value: COMPANY.address },
   { icon: Phone,  label: '대표 전화', value: COMPANY.phone,   href: `tel:${COMPANY.phone}`    },
   { icon: Mail,   label: '이메일',   value: COMPANY.email,   href: `mailto:${COMPANY.email}` },
   { icon: Clock,  label: '운영시간', value: COMPANY.hours,   sub: '주말·공휴일 휴무'          },

@@ -11,6 +11,19 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+
+# Local review assets and archives are not approved for publication.
+public/images/
+src/assets/official/
+src/assets/hero.png
+src/pages/PrivacyReviewPage.jsx
+/PROJECT.md
+/docs/PROPOSAL.md
+captures/
+*.zip
 
 # Editor directories and files
 .vscode/*

@@ -4,6 +4,7 @@ import { CASES } from '../../data/cases'
 import { scrollToContact } from '../../utils/scroll'
 
 export default function CasesSection() {
+  if (!CASES.length) return null
   return (
     <section id="cases" className="section-padding bg-white">
       <div className="container-custom">

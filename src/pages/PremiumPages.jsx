@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { ArrowRight, BookOpen, CalendarDays, ChevronRight, Compass, FileText, Filter, Inbox, Landmark, LayoutDashboard, MapPinned, Search, Settings2, ShieldCheck, UsersRound } from 'lucide-react'
 import SiteLayout from '../components/premium/SiteLayout'
 import {
+  Breadcrumb,
   ConsultationCTA,
   Container,
   DataTable,
@@ -91,8 +92,15 @@ function HomeHero() {
     <>
       <section className="home-hero pd3-home-hero">
         <figure className="pd3-hero-photo">
-          <img src="/images/jeongyu-urban-architecture.jpg" alt="도심의 현대적인 업무용 건물과 하늘" fetchPriority="high" />
-          <figcaption>도시·건축 참고 이미지</figcaption>
+          {import.meta.env.DEV && import.meta.env.VITE_LOCAL_HERO_AVAILABLE
+            ? <><img src="/__local-review/hero.jpg" alt="도심의 현대적인 업무용 건물과 하늘" fetchPriority="high" /><figcaption>도시·건축 참고 이미지</figcaption></>
+            : <><svg className="pd3-hero-illustration" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+                <path className="architecture-shadow" d="M75 550 250 104 525 240 640 550Z" />
+                <path className="architecture-outer" d="M90 550 250 105 525 240 610 550M250 105v445M525 240v310" />
+                <path className="architecture-inner" d="M135 550 270 170 480 270 548 550M180 550l115-320 142 68 52 252" />
+                <path className="architecture-floor" d="M127 450h456M151 383h415M176 316h372M202 248h319" />
+                <path className="architecture-axis" d="M30 550h610M250 65v510" />
+              </svg><figcaption>건축에서 영감을 얻은 그래픽</figcaption></>}
         </figure>
         <Container className="home-hero-inner pd3-home-hero-inner">
           <div className="hero-copy pd3-hero-copy">
@@ -292,7 +300,7 @@ export function ServiceDetailPage() {
     <SiteLayout>
       <main id="main-content">
         <PageHero eyebrow={`AREAS OF PRACTICE / ${service.number}`} title={service.title} description={service.description} breadcrumbs={[{ label: '전문 업무', to: '/services' }, { label: service.title }]} compact />
-        <section className="section">
+        <section className="section pd3-service-detail-section">
           <Container className="service-detail-layout">
             <div className="service-detail-aside"><span className="service-detail-number">{service.number}</span><span className="service-detail-icon"><Icon size={38} strokeWidth={1.2} /></span><span>{service.number} / FOUR PRACTICE AREAS</span><p>행정의 맥락을 살피는 분야별 전문성</p></div>
             <div className="service-detail-content">
@@ -318,7 +326,7 @@ export function ExpertsPage() {
     <SiteLayout>
       <main id="main-content">
         <PageHero eyebrow="PEOPLE" title="구성원 소개" description="중앙정부와 지방자치단체 현장에서 쌓은 행정 경험과 전문분야를 확인합니다." breadcrumbs={[{ label: '구성원 소개' }]} />
-        <section className="section">
+        <section className="section pd3-experts-section">
           <Container>
             <div className="official-member-grid pd3-member-grid">
               {OFFICIAL_MEMBERS.map((member) => (
@@ -354,21 +362,22 @@ export function ExpertDetailPage() {
   return (
     <SiteLayout>
       <main id="main-content">
-        <PageHero eyebrow="PEOPLE / PROFILE" title={`${member.name} ${member.title}`} description={member.quote} breadcrumbs={[{ label: '구성원 소개', to: '/experts' }, { label: member.name }]} compact />
-        <section className="section">
+        <section className="pd3-profile-hero">
           <Container>
+            <Breadcrumb items={[{ label: '구성원 소개', to: '/experts' }, { label: member.name }]} />
             <div className="official-profile-layout pd3-profile-layout">
               <OfficialPortrait member={member} variant="profile" />
               <article className="official-profile-copy">
                 <p className="eyebrow">{member.title}</p>
+                <h1 className="pd3-profile-name">{member.name}</h1>
                 <blockquote>{member.quote}</blockquote>
                 <p>{member.summary}</p>
+                <h2>주요 전문분야</h2>
+                <div className="official-member-areas">{member.areas.map((area) => <span key={area}>{area}</span>)}</div>
                 <h2>주요 경력</h2>
                 <ul>{member.careers.map((career) => <li key={career}>{career}</li>)}</ul>
                 <h2>학력</h2>
                 <ul>{member.education.map((education) => <li key={education}>{education}</li>)}</ul>
-                <h2>전문분야</h2>
-                <div className="official-member-areas">{member.areas.map((area) => <span key={area}>{area}</span>)}</div>
               </article>
             </div>
           </Container>

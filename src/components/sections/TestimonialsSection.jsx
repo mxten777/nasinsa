@@ -3,6 +3,7 @@ import { Star, Quote } from 'lucide-react'
 import { TESTIMONIALS } from '../../data/testimonials'
 
 export default function TestimonialsSection() {
+  if (!TESTIMONIALS.length) return null
   return (
     <section id="testimonials" className="section-padding bg-gray-50">
       <div className="container-custom">

@@ -5,6 +5,7 @@ import { METRICS } from '../../data/metrics'
 import { scrollToContact } from '../../utils/scroll'
 
 export default function TrustMetrics() {
+  if (!METRICS.length) return null
   return (
     <section id="metrics" className="section-padding bg-white">
       <div className="container-custom">
