@@ -88,6 +88,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} 행정사법인 정유</span>
+          <span>고객 시연용 MVP · 개인정보 미수집·미저장</span>
           <span>행정의 현장과 제도를 함께 살핍니다.</span>
         </div>
       </Container>
