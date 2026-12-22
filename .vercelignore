@@ -1,0 +1,12 @@
+# Build inputs are limited to the application and its required configuration.
+.git/
+.vercel/
+node_modules/
+dist/
+captures/
+docs/
+scripts/
+supabase/
+JEONGYU_FINAL_BUSINESS_PROPOSAL_SOURCE/
+*.zip
+*.md
