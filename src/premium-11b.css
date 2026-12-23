@@ -1,0 +1,424 @@
+.pd11b-home-hero {
+  min-height: 620px;
+}
+
+.pd11b-home-hero .home-hero-inner {
+  min-height: 620px;
+  padding-block: 76px 84px;
+}
+
+.pd11b-home-hero .pd3-hero-photo {
+  width: 48%;
+  max-width: 760px;
+  opacity: .82;
+}
+
+.pd11b-home-hero .pd3-hero-photo figcaption,
+.pd11b-home-hero .pd4-hero-rail {
+  display: none;
+}
+
+.pd11b-home-hero .pd3-hero-copy {
+  width: 56%;
+  max-width: 640px;
+}
+
+.pd11b-home-hero .pd3-hero-copy h1 {
+  font-size: clamp(44px, 4.1vw, 58px);
+  line-height: 1.18;
+}
+
+.pd11b-services {
+  background: #fff;
+}
+
+.pd11b-services .section-heading {
+  max-width: 820px;
+  margin-bottom: 28px;
+}
+
+.pd11b-services .service-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px 16px;
+}
+
+.pd11b-services .pd3-service-card {
+  min-height: 244px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  grid-template-rows: auto 1fr auto;
+  border: 1px solid var(--border-subtle);
+  padding: 22px;
+  background: #fff;
+}
+
+.pd11b-services .pd3-service-card:nth-child(1),
+.pd11b-services .pd3-service-card:nth-child(4) {
+  grid-column: span 7;
+}
+
+.pd11b-services .pd3-service-card:nth-child(2),
+.pd11b-services .pd3-service-card:nth-child(3) {
+  grid-column: span 5;
+}
+
+.pd11b-services .pd3-service-card:hover {
+  border-color: var(--green-deep);
+  background: var(--surface-ivory);
+}
+
+.pd11b-services .service-card-top {
+  grid-column: 1 / -1;
+}
+
+.pd11b-services .pd3-service-card .service-card-art {
+  width: 92px;
+  height: 92px;
+  align-self: end;
+  background: var(--surface-ivory);
+  border: 1px solid var(--border-subtle);
+}
+
+.pd11b-services .service-card-copy {
+  padding-right: 12px;
+}
+
+.pd11b-services .service-card-link {
+  grid-column: 1 / -1;
+  padding-top: 10px;
+}
+
+.pd11b-about {
+  background: var(--surface-ivory);
+}
+
+.pd11b-about .about-layout {
+  display: block;
+}
+
+.pd11b-about .about-mark {
+  display: none;
+}
+
+.pd11b-about .about-copy {
+  max-width: 1180px;
+}
+
+.pd11b-about .about-copy .section-heading {
+  max-width: 820px;
+  margin-bottom: 24px;
+}
+
+.pd11b-about .principle-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pd11b-about .principle-list > div {
+  min-height: 128px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-content: start;
+  padding: 20px 18px;
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 0;
+}
+
+.pd11b-about .principle-list > div:last-child {
+  border-right: 0;
+}
+
+.pd11b-experts .official-member-home-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pd11b-experts .pd3-member-photo {
+  display: none;
+}
+
+.pd11b-experts .official-member-home.pd3-member-home {
+  min-height: 176px;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  align-content: start;
+  align-items: start;
+  padding: 24px 22px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.pd11b-experts .official-member-home.pd3-member-home > .pd3-member-home-copy {
+  grid-column: 1;
+  grid-row: 1;
+  gap: 7px;
+}
+
+.pd11b-experts .pd3-member-home-copy > span {
+  font-size: 20px;
+}
+
+.pd11b-experts .pd3-member-home-copy strong {
+  max-width: 220px;
+  color: var(--green-deep);
+  font-size: 14px;
+}
+
+.pd11b-experts .pd3-member-home-copy small {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+
+.pd11b-insights {
+  background: #f9faf7;
+}
+
+.pd11b-insights .insight-feature {
+  display: none;
+}
+
+.pd11b-insight-empty {
+  margin: -12px 0 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pd11b-insights .insight-category-grid {
+  margin-top: 0;
+}
+
+.pd11b-consultation {
+  min-height: 300px;
+  display: grid;
+  align-content: center;
+  padding-block: 62px;
+  background: #fff;
+}
+
+.pd11b-consultation .section-heading {
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.pd11b-consultation .section-heading h2 {
+  font-size: clamp(30px, 3.2vw, 40px);
+}
+
+.pd11b-consultation .section-description {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.pd11b-consultation .consult-steps {
+  display: none;
+}
+
+.pd11b-consultation .button {
+  margin-inline: auto;
+}
+
+.site-footer .footer-main {
+  padding-bottom: 34px;
+}
+
+@media (max-width: 1023px) {
+  .pd11b-home-hero,
+  .pd11b-home-hero .home-hero-inner {
+    min-height: 570px;
+  }
+
+  .pd11b-home-hero .pd3-hero-copy {
+    width: 64%;
+  }
+
+  .pd11b-home-hero .pd3-hero-copy h1 {
+    font-size: clamp(40px, 5.2vw, 52px);
+  }
+
+  .pd11b-services .pd3-service-card:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 767px) {
+  .pd11b-home-hero,
+  .pd11b-home-hero .home-hero-inner {
+    min-height: 520px;
+  }
+
+  .pd11b-home-hero .home-hero-inner {
+    padding-block: 72px 62px;
+  }
+
+  .pd11b-home-hero .pd3-hero-photo {
+    width: 100%;
+  }
+
+  .pd11b-home-hero .pd3-hero-copy {
+    width: 100%;
+  }
+
+  .pd11b-home-hero .pd3-hero-copy h1 {
+    max-width: 500px;
+    font-size: clamp(34px, 8.8vw, 40px);
+  }
+
+  .pd11b-home-hero .hero-description {
+    max-width: 470px;
+    margin-top: 16px;
+  }
+
+  .pd11b-home-hero .hero-actions {
+    margin-top: 20px;
+  }
+
+  .pd11b-practice-strip,
+  .pd4-practice-strip {
+    background: #fff;
+  }
+
+  .pd11b-services,
+  .pd11b-about,
+  .pd11b-experts,
+  .pd11b-insights,
+  .pd11b-consultation {
+    padding-block: 52px;
+  }
+
+  .pd11b-services .section-heading {
+    margin-bottom: 20px;
+  }
+
+  .pd11b-services .service-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .pd11b-services .pd3-service-card:nth-child(n) {
+    grid-column: auto;
+    min-height: 178px;
+    grid-template-columns: minmax(0, 1fr) 72px;
+    padding: 16px 0 14px;
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .pd11b-services .pd3-service-card:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pd11b-services .pd3-service-card .service-card-art {
+    width: 72px;
+    height: 72px;
+  }
+
+  .pd11b-services .service-card-copy {
+    padding-right: 6px;
+  }
+
+  .pd11b-services .service-card-description {
+    line-height: 1.55;
+  }
+
+  .pd11b-about .principle-list {
+    grid-template-columns: 1fr;
+  }
+
+  .pd11b-about .principle-list > div {
+    min-height: 0;
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 14px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pd11b-about .principle-list > div:last-child {
+    border-bottom: 0;
+  }
+
+  .pd11b-experts .official-member-home-list {
+    grid-template-columns: 1fr;
+  }
+
+  .pd11b-experts .official-member-home.pd3-member-home {
+    min-height: 128px;
+    padding: 18px 4px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pd11b-experts .official-member-home.pd3-member-home:last-child {
+    border-bottom: 0;
+  }
+
+  .pd11b-insight-empty {
+    margin: -8px 0 12px;
+  }
+
+  .pd11b-insights .insight-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pd11b-insights .insight-category,
+  .pd11b-insights .insight-category:first-child {
+    min-height: 82px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pd11b-insights .insight-category:last-child {
+    border-bottom: 0;
+  }
+
+  .pd11b-consultation {
+    min-height: 0;
+  }
+
+  .pd11b-consultation .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .site-footer {
+    padding-top: 38px;
+  }
+
+  .site-footer .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .site-footer .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 430px) {
+  .pd11b-home-hero,
+  .pd11b-home-hero .home-hero-inner {
+    min-height: 540px;
+  }
+
+  .pd11b-home-hero .pd3-hero-copy h1 {
+    font-size: 35px;
+  }
+
+  .pd11b-services .pd3-service-card:nth-child(n) {
+    min-height: 168px;
+  }
+
+  .pd11b-services .section-heading h2,
+  .pd11b-about .section-heading h2,
+  .pd11b-experts .section-heading h2,
+  .pd11b-insights .section-heading h2 {
+    font-size: 29px;
+  }
+}

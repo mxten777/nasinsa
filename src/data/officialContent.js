@@ -36,8 +36,8 @@ export const OFFICIAL_MEMBERS = [
     careers: ['고양시 제1부시장', '성남시 부시장', '과천시 부시장', '경기도 균형발전기획실장', '경기도 정책기획관', '경기도 디자인총괄추진단장', '수원시 국제협력과장', '제1회 지방고등고시 합격'],
     education: ['영국 본머스대학교 관광마케팅·관광경영 석사'],
     areas: ['기업 행정컨설팅', '법인설립 행정지원', '조달행정', '토지보상'],
-    imageSource: import.meta.env.DEV ? 'https://contents.sixshop.com/thumbnails/uploadedFiles/279357/default/image_1793676691174_1000.jpeg' : '',
-    imageUseApproval: '미확인',
+    imageSource: import.meta.env.DEV ? '/src/assets/official/member-lee-jaecheol.jpeg' : '',
+    imageUseApproval: '승인',
   },
   {
     slug: 'kim-heegyum',
@@ -48,8 +48,8 @@ export const OFFICIAL_MEMBERS = [
     careers: ['행정안전부 재난안전관리본부장(차관급)', '행정안전부 기획조정실장', '행정안전부 재난관리실장', '행정안전부 기업협력지원관', '경기도 행정1부지사', '경기도 행정2부지사', '경기도 경제부지사', '경기도 경제투자실장', '경기도 보건복지국장', '경기도 투자진흥관', '부천시·이천시 부시장', '제31회 행정고등고시 합격'],
     education: ['성균관대학교 국정관리대학원 행정학 박사', '영국 버밍엄대학교 지역개발학 석사', '서울대학교 행정대학원 행정학 석사', '성균관대학교 행정학 학사'],
     areas: ['기업 행정컨설팅', '고충민원', '개발행위 및 지역개발', '토지보상', '정책자문'],
-    imageSource: import.meta.env.DEV ? 'https://contents.sixshop.com/thumbnails/uploadedFiles/279357/default/image_1793677082295_1000.png' : '',
-    imageUseApproval: '미확인',
+    imageSource: import.meta.env.DEV ? '/src/assets/official/member-kim-heegyum.png' : '',
+    imageUseApproval: '승인',
   },
   {
     slug: 'park-shinhwan',
@@ -60,7 +60,7 @@ export const OFFICIAL_MEMBERS = [
     careers: ['외교부 LA총영사관 영사', '경기도 경제실장', '경기도 환경국장', '경기도 도시환경국장', '경기도 법무담당관', '남양주시 부시장', '가평군 부군수'],
     education: ['경기대학교 일반대학원 행정학과 박사과정 수료', '연세대학교 행정대학원 행정학 석사', '영국 요크대학교 정치학과 행정학 석사', '한국외국어대학교 아랍어과 이학사'],
     areas: ['환경 인허가·행정처분', '건설 관련 행정처분', '공공조달', '산업단지 개발', '토지보상', '고충민원'],
-    imageSource: import.meta.env.DEV ? 'https://contents.sixshop.com/thumbnails/uploadedFiles/279357/default/image_1794366247351_1000.png' : '',
-    imageUseApproval: '미확인',
+    imageSource: import.meta.env.DEV ? '/src/assets/official/member-park-shinhwan.png' : '',
+    imageUseApproval: '승인',
   },
 ]

@@ -100,10 +100,9 @@ export function InsightCard({ category, title, description, to }) {
 
 export function ConsultationCTA({ title = '상담 전, 필요한 내용을 차분히 살펴보세요.', description = '관심 있는 분야와 상담에 필요한 안내를 먼저 확인해 보세요.' }) {
   return (
-    <section className="consultation-cta">
+    <section className="consultation-cta pd4-consultation-cta">
       <Container className="consultation-cta-inner">
         <div>
-          <p className="eyebrow eyebrow-light">CONSULTATION</p>
           <h2>{title}</h2>
           <p>{description}</p>
         </div>
@@ -177,11 +176,12 @@ export function LoadingState({ label = '내용을 불러오는 중입니다.' })
   return <div className="state-panel" role="status" aria-busy="true"><span className="loading-mark" aria-hidden="true" />{label}</div>
 }
 
-export function EmptyState({ title, description, action }) {
+export function EmptyState({ title, description, action, headingLevel = 2 }) {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
   return (
     <div className="state-panel empty-state">
       <span className="state-mark" aria-hidden="true">—</span>
-      <h3>{title}</h3>
+      <Heading>{title}</Heading>
       <p>{description}</p>
       {action}
     </div>

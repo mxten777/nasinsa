@@ -18,14 +18,19 @@ import {
 } from '../components/premium/Primitives'
 import '../premium.css'
 import '../premium-design-3.css'
+import '../premium-4.css'
+import '../premium-11b.css'
+import '../premium-5.css'
+import '../premium-03b.css'
 import { OFFICIAL_ABOUT, OFFICIAL_MEMBERS, OFFICIAL_WELCOME } from '../data/officialContent'
+import heroImage from '../assets/jeongyu-handoff-hero.png'
 
 const SERVICES = [
   {
     slug: 'corporate',
     number: '01',
     title: '기업 행정컨설팅',
-    description: '기업 활동 과정에서 발생하는 행정규제와 인허가 문제를 분석하고 현실적인 대응방안을 모색합니다.',
+    description: '기업 활동 과정에서 발생하는 행정규제와 인허가 문제를 분석하고 현실적인 대응 방안을 모색합니다.',
     focus: ['기업 고충민원', '공장설립', '산업단지 입주', '각종 인허가', '환경·건축 관련 행정문제', '행정규제 검토', '정부지원사업', '기업 행정자문'],
     icon: Compass,
   },
@@ -33,7 +38,7 @@ const SERVICES = [
     slug: 'land-development',
     number: '02',
     title: '토지·개발 인허가',
-    description: '토지의 개발과 이용에 적용되는 관계 법령과 도시계획, 관계기관 협의를 종합적으로 검토합니다.',
+    description: '토지의 개발과 이용에 적용되는 관계 법령과 도시계획, 관계 기관 협의를 종합적으로 검토합니다.',
     focus: ['개발행위허가', '토지이용 관련 인허가', '공장 및 사업시설 인허가', '국·공유지 관련 업무', '복합민원'],
     icon: MapPinned,
   },
@@ -52,6 +57,21 @@ const SERVICES = [
     description: '행정기관 처분이나 장기간 해결되지 않는 민원을 사실관계와 관계 법령을 기준으로 검토합니다.',
     focus: ['고충민원', '행정심판 관련 서류', '처분 관련 의견서', '행정기관 제출서류', '복합민원', '권익구제'],
     icon: FileText,
+  },
+]
+
+const HOME_APPROACH = [
+  {
+    title: '중앙과 지방을 잇는 행정 경험',
+    description: '다양한 행정 현장에서 쌓은 경험을 바탕으로 사안을 바라봅니다.',
+  },
+  {
+    title: '정책과 현장의 조건을 함께',
+    description: '제도뿐 아니라 실제 상황과 관계 기관의 맥락을 살핍니다.',
+  },
+  {
+    title: '분야별 경험을 모아',
+    description: '서로 다른 관점과 전문성을 연결해 해결 방향을 검토합니다.',
   },
 ]
 
@@ -80,7 +100,7 @@ function usePageTitle(title, description = '행정사법인 정유의 공식 업
 function OfficialPortrait({ member, variant = 'card' }) {
   return import.meta.env.DEV
     ? <img className={`pd3-member-photo pd3-member-photo-${variant}`} src={member.imageSource} alt={`${member.name} ${member.title}`} loading="lazy" />
-    : <div className={`pd3-member-photo pd3-member-photo-${variant} pd3-member-photo-private`} aria-label="공식 사진 공개 승인 대기"><span>공식 사진<br />공개 승인 후 게시</span></div>
+    : <div className={`pd3-member-photo pd3-member-photo-${variant} pd3-member-photo-private`} role="img" aria-label="공식 사진 공개 승인 대기"><span>공식 사진<br />공개 승인 후 게시</span></div>
 }
 
 function ServiceGrid({ cards = SERVICES }) {
@@ -89,49 +109,42 @@ function ServiceGrid({ cards = SERVICES }) {
 
 function HomeHero() {
   return (
-    <>
-      <section className="home-hero pd3-home-hero">
-        <figure className="pd3-hero-photo">
-          {import.meta.env.DEV && import.meta.env.VITE_LOCAL_HERO_AVAILABLE
-            ? <><img src="/__local-review/hero.jpg" alt="도심의 현대적인 업무용 건물과 하늘" fetchPriority="high" /><figcaption>도시·건축 참고 이미지</figcaption></>
-            : <><svg className="pd3-hero-illustration" viewBox="0 0 640 640" fill="none" aria-hidden="true">
-                <path className="architecture-shadow" d="M75 550 250 104 525 240 640 550Z" />
-                <path className="architecture-outer" d="M90 550 250 105 525 240 610 550M250 105v445M525 240v310" />
-                <path className="architecture-inner" d="M135 550 270 170 480 270 548 550M180 550l115-320 142 68 52 252" />
-                <path className="architecture-floor" d="M127 450h456M151 383h415M176 316h372M202 248h319" />
-                <path className="architecture-axis" d="M30 550h610M250 65v510" />
-              </svg><figcaption>건축에서 영감을 얻은 그래픽</figcaption></>}
-        </figure>
-        <Container className="home-hero-inner pd3-home-hero-inner">
-          <div className="hero-copy pd3-hero-copy">
-            <p className="eyebrow eyebrow-light">행정의 구조와 현장을 이해하는 행정사법인</p>
-            <h1>복잡한 행정 문제,<br /><span>맥락과 방향을 함께 읽습니다.</span></h1>
-            <p className="hero-description">기업과 국민이 마주한 사안을 행정의 구조와 현장에서 차분히 검토하고, 필요한 다음 절차를 분명하게 안내합니다.</p>
-            <div className="hero-actions"><PrimaryButton to="/services">전문 분야 살펴보기</PrimaryButton><Link to="/consultation" className="hero-text-link">상담 안내 <ArrowRight size={16} /></Link></div>
+    <section className="p5-hero">
+      <div className="p5-hero-copy">
+        <div className="p5-hero-copy-inner">
+          <p className="eyebrow">행정의 구조와 현장을 이해하는 행정사법인</p>
+          <h1>행정을 이해하는 깊이,<br />해결을 이끄는 전문성.</h1>
+          <p>{OFFICIAL_ABOUT.lead}</p>
+          <div className="p5-hero-actions">
+            <PrimaryButton to="/services">전문 업무 살펴보기</PrimaryButton>
+            <Link to="/consultation" className="text-link">상담 안내 <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
-        </Container>
-      </section>
-      <section className="pd3-practice-strip" aria-label="핵심 전문 분야">
-        <Container>
-          <nav className="pd3-practice-index" aria-label="전문 분야 바로가기">
-          {SERVICES.map((service) => (
-            <Link key={service.slug} to={`/services/${service.slug}`}>
-              <span>{service.number}</span><strong>{service.title}</strong><ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          ))}
-          </nav>
-        </Container>
-      </section>
-    </>
+        </div>
+      </div>
+      <figure className="p5-hero-media">
+        <img src={heroImage} alt="나무와 녹색 구조물이 어우러진 건축 공간" fetchPriority="high" />
+      </figure>
+    </section>
   )
 }
 
 function HomeServices() {
   return (
-    <section id="expertise" className="section section-services">
+    <section id="expertise" className="p5-section p5-services">
       <Container>
-        <SectionHeading eyebrow="AREAS OF PRACTICE" title="행정의 여러 지점, 네 가지 전문 분야" description="기업 활동부터 토지·개발, 보상과 권익구제까지 분야별로 살펴봅니다." />
-        <ServiceGrid />
+        <div className="section-heading-row p5-services-heading">
+          <SectionHeading eyebrow="PRACTICE AREAS" title="전문 업무" description="기업 행정부터 인허가·보상·권익구제까지, 사안에 맞는 전문 분야를 안내합니다." />
+          <Link to="/services" className="text-link">전체 업무 보기 <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <div className="p5-service-list">
+          {SERVICES.map((service) => (
+            <Link to={`/services/${service.slug}`} key={service.slug}>
+              <strong>{service.title}</strong>
+              <span>{service.description}</span>
+              <ArrowRight size={19} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
       </Container>
     </section>
   )
@@ -139,18 +152,21 @@ function HomeServices() {
 
 function HomeAbout() {
   return (
-    <section className="section section-about">
-      <Container className="about-layout">
-        <div className="about-mark pd3-about-mark" aria-hidden="true"><span>행정과 국민 사이</span><strong>신뢰받는 가교</strong></div>
-        <div className="about-copy">
-          <SectionHeading eyebrow="ABOUT JEONGYU" title="행정의 현장과 제도를 함께 살핍니다." description="기업과 국민이 마주한 행정 문제의 구조를 이해하고, 현실적인 선택지를 찾습니다." />
-          <div className="principle-list">
-            <div><span>01</span><p><strong>중앙과 지방을 잇는 행정 경험</strong><br />다양한 행정 현장에서 쌓은 경험을 바탕으로 사안을 바라봅니다.</p></div>
-            <div><span>02</span><p><strong>정책과 현장의 조건을 함께</strong><br />제도뿐 아니라 실제 상황과 관계기관의 맥락을 살핍니다.</p></div>
-            <div><span>03</span><p><strong>분야별 경험을 모아</strong><br />서로 다른 관점과 전문성을 연결해 해결 방향을 검토합니다.</p></div>
-          </div>
-          <Link to="/about" className="text-link">법인소개 보기 <ArrowRight size={16} /></Link>
+    <section className="p5-section p5-about">
+      <Container className="p5-about-layout">
+        <div className="p5-about-copy">
+          <SectionHeading eyebrow="ABOUT JEONGYU" title={OFFICIAL_ABOUT.title} />
+          <p className="p5-about-description">기업과 국민이 마주한 행정 문제의 구조를 이해하고, 현실적인 선택지를 찾습니다.</p>
+          <Link to="/about" className="text-link">법인 소개 <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
+        <ol className="p5-principle-list">
+          {HOME_APPROACH.map((item, index) => (
+            <li key={item.title}>
+              <span>0{index + 1}</span>
+              <div><strong>{item.title}</strong><p>{item.description}</p></div>
+            </li>
+          ))}
+        </ol>
       </Container>
     </section>
   )
@@ -158,21 +174,23 @@ function HomeAbout() {
 
 function HomeExperts() {
   return (
-    <section className="section section-experts">
+    <section className="p5-section p5-experts">
       <Container>
         <div className="section-heading-row">
-          <SectionHeading eyebrow="PEOPLE" title="정유의 구성원" description="행정 현장에서 쌓은 경험과 분야별 전문성을 살펴봅니다." />
+          <SectionHeading eyebrow="PEOPLE & EXPERIENCE" title="현장을 거친 행정 전문가" description="중앙정부와 지방자치단체에서 쌓은 경력, 현재의 전문 업무를 함께 살펴봅니다." />
           <Link to="/experts" className="text-link">전체 보기 <ArrowRight size={16} /></Link>
         </div>
-        <div className="official-member-home-list pd3-member-home-list">
+        <div className="p5-member-list">
           {OFFICIAL_MEMBERS.map((member) => (
-            <Link className="official-member-home pd3-member-home" to={`/experts/${member.slug}`} key={member.slug}>
+            <Link className="p5-member" to={`/experts/${member.slug}`} key={member.slug}>
               <OfficialPortrait member={member} variant="home" />
-              <span className="pd3-member-home-copy"><span>{member.name}</span>
+              <span className="p5-member-copy"><strong>{member.name}</strong>
                 <strong>{member.title}</strong>
-                <small>{member.areas.slice(0, 3).join(' · ')}</small>
+                <span className="p5-member-quote">{member.quote}</span>
+                <small>{member.careers.slice(0, 2).join(' · ')}</small>
+                <span className="p5-member-areas">{member.areas.slice(0, 3).join(' · ')}</span>
               </span>
-              <ArrowRight size={18} aria-hidden="true" />
+              <span className="p5-member-link">경력 보기 <ArrowRight size={16} aria-hidden="true" /></span>
             </Link>
           ))}
         </div>
@@ -188,20 +206,19 @@ function HomeInsights() {
     { number: '03', title: '행정정보', note: '제도와 절차' },
   ]
   return (
-    <section className="section section-insights">
+    <section className="p5-section p5-insights">
       <Container>
         <div className="section-heading-row">
-          <SectionHeading eyebrow="INSIGHTS" title="행정의 흐름을 읽는 지식" description="업무사례와 현장의 관점, 행정정보를 한곳에서 살펴보는 콘텐츠 플랫폼입니다." />
+          <SectionHeading
+            title="인사이트"
+            description="행정의 흐름을 읽는 지식. 업무사례와 현장의 관점, 행정정보를 한곳에서 살펴보는 콘텐츠 플랫폼입니다."
+          />
           <Link to="/insights" className="text-link">인사이트 전체 보기 <ArrowRight size={16} /></Link>
         </div>
-        <Link className="insight-feature" to="/insights">
-          <span className="insight-feature-index">J / 01</span>
-          <span className="insight-feature-copy"><span className="eyebrow">THE JOURNAL</span><strong>현재 공개된 인사이트가 없습니다.</strong><span>공개된 글은 이 영역에서 확인하실 수 있습니다.</span></span>
-          <span className="insight-feature-art" aria-hidden="true"><span>知</span><i /><i /><i /></span>
-        </Link>
-        <div className="insight-category-grid">
-          {categories.map((item) => <Link to="/insights" className="insight-category" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.note}</p><ArrowRight size={18} aria-hidden="true" /></Link>)}
+        <div className="p5-insight-grid">
+          {categories.map((item) => <Link to="/insights" key={item.number}><strong>{item.title}</strong><span>{item.note}</span><ArrowRight size={18} aria-hidden="true" /></Link>)}
         </div>
+        <p className="p5-insight-empty">현재 공개된 인사이트가 없습니다.</p>
       </Container>
     </section>
   )
@@ -209,15 +226,13 @@ function HomeInsights() {
 
 function HomeConsultation() {
   return (
-    <section className="section section-consultation">
-      <Container>
-        <SectionHeading eyebrow="HOW TO START" title="상담 전, 필요한 내용부터 확인하세요." description="상담 가능 여부와 제출할 내용은 구체적인 사실관계에 따라 달라집니다. 민감한 식별정보나 원본 서류는 입력하지 마세요." />
-        <div className="consult-steps">
-          <div><span>01</span><h3>분야를 살펴봅니다</h3><p>관심 있는 업무 분야와 안내를 먼저 확인합니다.</p></div>
-          <div><span>02</span><h3>필요한 내용만 정리합니다</h3><p>사건 개요 위주로, 민감정보 없이 요점을 정리합니다.</p></div>
-          <div><span>03</span><h3>상담 안내를 확인합니다</h3><p>상담 절차와 필요한 안내를 확인합니다.</p></div>
+    <section className="p5-consultation">
+      <Container className="p5-consultation-inner">
+        <div>
+          <h2>상담이 필요한 사안은 분야별 안내를 확인하세요.</h2>
+          <p>민감한 식별정보나 원본 서류를 입력하지 말고 상담에 필요한 범위만 확인합니다.</p>
         </div>
-        <PrimaryButton to="/consultation">상담 화면 보기</PrimaryButton>
+        <PrimaryButton to="/consultation">상담 안내 보기</PrimaryButton>
       </Container>
     </section>
   )
@@ -225,28 +240,29 @@ function HomeConsultation() {
 
 export function LandingPage() {
   usePageTitle('홈', '기업 행정컨설팅, 토지·개발 인허가, 토지보상, 고충민원·행정심판 분야를 안내합니다.')
-  return <SiteLayout><main id="main-content"><HomeHero /><HomeServices /><HomeAbout /><HomeExperts /><HomeInsights /><HomeConsultation /><ConsultationCTA /></main></SiteLayout>
+  return <SiteLayout officialLogo><main id="main-content" className="p5-home"><HomeHero /><nav className="jy-practice-strip" aria-label="전문 업무 바로가기">{SERVICES.map((service) => <Link key={service.slug} to={`/services/${service.slug}`}>{service.title} <ArrowRight size={17} aria-hidden="true" /></Link>)}</nav><HomeServices /><HomeAbout /><HomeExperts /><HomeInsights /><HomeConsultation /></main></SiteLayout>
 }
 
 export function AboutPage() {
   usePageTitle('법인소개', '행정사법인 정유의 소개와 행정 문제를 살피는 접근을 확인하세요.')
   return (
     <SiteLayout>
-      <main id="main-content">
+      <main id="main-content" className="jy-about">
         <PageHero eyebrow="ABOUT JEONGYU" title={<>행정의 현장과 제도를<br />함께 이해합니다.</>} description="행정사법인 정유는 중앙정부와 지방자치단체 등 다양한 행정 현장에서 쌓은 경험을 바탕으로 기업과 국민의 행정 문제를 살펴봅니다." breadcrumbs={[{ label: '법인소개' }]} />
         <section className="section">
           <Container className="about-detail-layout">
-            <div className="about-detail-lead"><p className="eyebrow">OUR APPROACH</p><h2>행정을 아는 것을 넘어,<br />움직이는 방식을 이해합니다.</h2><span className="about-detail-seal" aria-hidden="true">貞蕤</span></div>
             <div className="about-detail-copy">
+              <h2>행정을 아는 것을 넘어,<br />움직이는 방식을 이해합니다.</h2>
               <p>{OFFICIAL_ABOUT.lead}</p>
               <p>중앙정부와 지방자치단체의 정책수립과 집행 경험을 바탕으로 법령 검토를 넘어 정책의 취지와 현장의 여건을 함께 살펴 현실적인 해결방안을 모색합니다.</p>
               <a className="source-reference" href="https://jeongyu.com/about" target="_blank" rel="noreferrer">공식 법인소개에서 더 알아보기 <ArrowRight size={15} aria-hidden="true" /></a>
             </div>
+            <div className="about-detail-lead"><span className="jy-about-mark">貞蕤</span><p>행정사법인 정유</p></div>
           </Container>
         </section>
         <section className="section section-soft">
           <Container>
-            <SectionHeading eyebrow="OUR PERSPECTIVE" title="정유가 살펴보는 세 가지 관점" description="공식 법인소개에서 강조하는 행정 경험과 현장 이해, 분야 간 협업을 바탕으로 구성했습니다." />
+            <SectionHeading title="정유가 살펴보는 세 가지 관점" description="행정 경험과 현장 이해, 분야 간 협업을 바탕으로 사안을 살핍니다." />
             <div className="principle-grid">
               {[
                 ['01', '중앙과 지방을 아우르는 행정 경험'],
@@ -266,11 +282,14 @@ export function ServicesPage() {
   usePageTitle('전문 업무', '기업 행정컨설팅, 토지·개발 인허가, 토지보상, 고충민원·행정심판 분야를 살펴보세요.')
   return (
     <SiteLayout>
-      <main id="main-content">
-        <PageHero eyebrow="AREAS OF PRACTICE" title="전문 업무" description="기업 행정컨설팅부터 토지·개발 인허가, 토지보상, 고충민원·행정심판까지 주요 분야를 살펴봅니다." breadcrumbs={[{ label: '전문 업무' }]} />
-        <section className="section">
-          <Container><ServiceGrid /></Container>
-        </section>
+      <main id="main-content" className="jy-services">
+        <div className="jy-service-index">
+          <aside className="jy-service-intro"><h2>행정의 구조와<br />{' '}현장을 함께<br />{' '}살펴봅니다.</h2><Link to="/consultation" className="text-link">상담 안내 <ArrowRight size={16} /></Link></aside>
+          <div className="jy-service-index-content">
+            <PageHero eyebrow="AREAS OF PRACTICE" title="전문 업무" description="기업 행정컨설팅부터 토지·개발 인허가, 토지보상, 고충민원·행정심판까지 주요 분야를 살펴봅니다." breadcrumbs={[{ label: '전문 업무' }]} />
+            <section className="section"><Container><div className="jy-service-rows">{SERVICES.map((service) => <Link key={service.slug} to={`/services/${service.slug}`}><strong>{service.title}</strong><span>{service.description}</span><span className="jy-service-more">자세히 보기 <ArrowRight size={17} /></span></Link>)}</div></Container></section>
+          </div>
+        </div>
         <section className="section section-soft">
           <Container className="scope-note-layout"><div><p className="eyebrow">HOW WE WORK</p><h2>사안의 맥락을<br />먼저 살펴봅니다.</h2></div><div><p>행정 절차는 사실관계와 관계 법령, 기관별 기준에 따라 달라질 수 있습니다. 해당 분야의 업무 내용과 적용 가능한 절차를 구체적인 상황에 맞춰 검토합니다.</p><p>표시된 주요 분야는 공식 홈페이지의 업무 소개를 바탕으로 정리했습니다. 실제 가능 업무와 진행 방식은 개별 상담을 통해 확인할 수 있습니다.</p></div></Container>
         </section>
@@ -295,14 +314,14 @@ export function ServiceDetailPage() {
     )
   }
   if (!service) return <NotFoundPage />
-  const Icon = service.icon
   return (
     <SiteLayout>
-      <main id="main-content">
+      <main id="main-content" className="jy-service-detail">
         <PageHero eyebrow={`AREAS OF PRACTICE / ${service.number}`} title={service.title} description={service.description} breadcrumbs={[{ label: '전문 업무', to: '/services' }, { label: service.title }]} compact />
+        <Container className="jy-service-top-action"><PrimaryButton to="/consultation">상담 안내 보기</PrimaryButton></Container>
         <section className="section pd3-service-detail-section">
           <Container className="service-detail-layout">
-            <div className="service-detail-aside"><span className="service-detail-number">{service.number}</span><span className="service-detail-icon"><Icon size={38} strokeWidth={1.2} /></span><span>{service.number} / FOUR PRACTICE AREAS</span><p>행정의 맥락을 살피는 분야별 전문성</p></div>
+            <nav className="service-detail-aside" aria-label="전문 업무"><h2>전문 업무</h2>{SERVICES.map((item) => <Link key={item.slug} to={`/services/${item.slug}`} className={item.slug === service.slug ? 'is-active' : ''} aria-current={item.slug === service.slug ? 'page' : undefined}>{item.title}</Link>)}</nav>
             <div className="service-detail-content">
               <p className="eyebrow">PRACTICE OVERVIEW</p><h2>사안의 조건과 절차를<br />함께 살펴봅니다.</h2>
               <p>{service.description} 아래 항목은 공식 홈페이지에 소개된 주요 분야를 읽기 쉽게 요약한 것으로, 구체적인 검토 범위는 개별 상황에 따라 달라집니다.</p>
@@ -324,10 +343,11 @@ export function ExpertsPage() {
   usePageTitle('전문가', '행정사법인 정유의 공개 구성원 소개를 확인하세요.')
   return (
     <SiteLayout>
-      <main id="main-content">
-        <PageHero eyebrow="PEOPLE" title="구성원 소개" description="중앙정부와 지방자치단체 현장에서 쌓은 행정 경험과 전문분야를 확인합니다." breadcrumbs={[{ label: '구성원 소개' }]} />
+      <main id="main-content" className="jy-experts">
+        <PageHero eyebrow="PEOPLE" title="행정의 현장을 아는 전문가" description="중앙정부와 지방자치단체 현장에서 쌓은 행정 경험과 전문 분야를 확인합니다." breadcrumbs={[{ label: '구성원 소개' }]} />
         <section className="section pd3-experts-section">
           <Container>
+            <h2 className="jy-section-title">정유의 구성원</h2>
             <div className="official-member-grid pd3-member-grid">
               {OFFICIAL_MEMBERS.map((member) => (
                 <article className="official-member-card pd3-member-card" key={member.slug}>
@@ -361,18 +381,17 @@ export function ExpertDetailPage() {
   if (!member) return <NotFoundPage />
   return (
     <SiteLayout>
-      <main id="main-content">
+      <main id="main-content" className="jy-profile">
         <section className="pd3-profile-hero">
           <Container>
             <Breadcrumb items={[{ label: '구성원 소개', to: '/experts' }, { label: member.name }]} />
             <div className="official-profile-layout pd3-profile-layout">
+              <div className="jy-profile-heading"><p className="eyebrow">{member.title}</p><h1 className="pd3-profile-name">{member.name}</h1></div>
               <OfficialPortrait member={member} variant="profile" />
               <article className="official-profile-copy">
-                <p className="eyebrow">{member.title}</p>
-                <h1 className="pd3-profile-name">{member.name}</h1>
                 <blockquote>{member.quote}</blockquote>
                 <p>{member.summary}</p>
-                <h2>주요 전문분야</h2>
+                <h2>주요 전문 분야</h2>
                 <div className="official-member-areas">{member.areas.map((area) => <span key={area}>{area}</span>)}</div>
                 <h2>주요 경력</h2>
                 <ul>{member.careers.map((career) => <li key={career}>{career}</li>)}</ul>
@@ -395,17 +414,16 @@ export function InsightsPage() {
   usePageTitle('인사이트', '업무사례, 전문가 칼럼, 행정정보와 자료실의 공개 콘텐츠를 검색하세요.')
   return (
     <SiteLayout>
-      <main id="main-content">
-        <PageHero eyebrow="THE JOURNAL" title="정유 인사이트" description="업무사례와 전문가의 관점, 행정정보를 통해 행정의 흐름을 살펴봅니다." breadcrumbs={[{ label: '인사이트' }]} />
+      <main id="main-content" className="jy-insights">
+        <PageHero eyebrow="THE JOURNAL" title="행정의 흐름을 읽는 지식" description="업무사례와 전문가의 관점, 행정정보를 통해 행정의 흐름을 살펴봅니다." breadcrumbs={[{ label: '인사이트' }]} />
         <section className="section">
           <Container>
-            <div className="insight-editorial-hero"><div><p className="eyebrow">EDITORIAL / 01</p><h2>행정의 흐름을<br />읽는 지식과 관점.</h2><p>업무와 제도를 이해하는 데 필요한 콘텐츠를 한곳에서 살펴보세요.</p></div><div className="insight-editorial-mark" aria-hidden="true"><span>知</span><i /><i /><i /></div></div>
-            <div className="insight-topic-list" aria-label="콘텐츠 분류">
-              {['업무사례', '전문가 칼럼', '행정정보'].map((category, index) => <button key={category} type="button" className={filter === category ? 'is-active' : ''} aria-pressed={filter === category} onClick={() => setFilter(filter === category ? '' : category)}><span>0{index + 1}</span>{category}</button>)}
+            <div className="insight-topic-list" role="group" aria-label="콘텐츠 분류">
+              {['업무사례', '전문가 칼럼', '행정정보'].map((category) => <button key={category} type="button" className={filter === category ? 'is-active' : ''} aria-pressed={filter === category} onClick={() => setFilter(filter === category ? '' : category)}>{category}</button>)}
             </div>
             <SearchAndFilter query={query} onQueryChange={setQuery} filter={filter} onFilterChange={setFilter} options={['업무사례', '전문가 칼럼', '행정정보', '자료실']} />
             <p className="results-count" aria-live="polite">{hasFilters ? '검색 결과 0건' : '게시된 콘텐츠 0건'}</p>
-            <EmptyState title={hasFilters ? '조건에 맞는 콘텐츠가 없습니다.' : '현재 게시된 콘텐츠가 없습니다.'} description={hasFilters ? '검색어를 지우거나 분류를 바꿔 다시 확인해 주세요.' : '새로운 콘텐츠를 준비 중입니다.'} action={hasFilters && <button type="button" className="text-link" onClick={() => { setQuery(''); setFilter('') }}>검색 조건 초기화 <ArrowRight size={16} /></button>} />
+            <div className="jy-insight-content"><EmptyState title={hasFilters ? '조건에 맞는 콘텐츠가 없습니다.' : '현재 게시된 콘텐츠가 없습니다.'} description={hasFilters ? '검색어를 지우거나 분류를 바꿔 다시 확인해 주세요.' : '새로운 콘텐츠를 준비 중입니다.'} action={hasFilters && <button type="button" className="text-link" onClick={() => { setQuery(''); setFilter('') }}>검색 조건 초기화 <ArrowRight size={16} /></button>} /><aside className="jy-insight-categories"><h2>분야별 인사이트</h2>{CONTENT_CATEGORIES.map((category) => <Link to={category.path} key={category.slug}>{category.title}<ArrowRight size={18} aria-hidden="true" /></Link>)}</aside></div>
           </Container>
         </section>
       </main>
@@ -479,8 +497,8 @@ export function PublicInfoPage() {
   const { pathname } = useLocation()
   const pages = {
     '/about/greeting': {
-      title: '대표인사말',
-      description: '행정사법인 정유의 대표인사말과 소개를 확인할 수 있습니다.',
+      title: '대표 인사말',
+      description: '행정사법인 정유의 대표 인사말과 소개를 확인할 수 있습니다.',
       emptyTitle: OFFICIAL_WELCOME.title,
       emptyDescription: OFFICIAL_WELCOME.quote,
       external: { href: 'https://jeongyu.com/welcome', label: '공식 홈페이지 인사말 보기' },
@@ -633,28 +651,28 @@ export function ConsultationPage() {
   }
   return (
     <SiteLayout>
-      <main id="main-content">
-        <PageHero eyebrow="CONSULTATION" title="상담 안내" description="상담 전에 궁금한 분야와 필요한 내용을 살펴보세요." breadcrumbs={[{ label: '상담 안내' }]} />
+      <main id="main-content" className="jy-consultation">
+        <PageHero eyebrow="CONSULTATION" title="상담 전, 필요한 내용을 차분히 살펴보세요." description="상담 전에 궁금한 분야와 필요한 내용을 살펴보세요." breadcrumbs={[{ label: '상담 안내' }]} />
         <section className="section consultation-page">
           <Container className="consultation-layout">
             <aside className="consultation-aside">
-              <p className="eyebrow">BEFORE YOU START</p><h2>민감한 정보는<br />입력하지 마세요.</h2>
+              <h2>민감한 정보는<br />입력하지 마세요.</h2>
               <p>주민등록번호, 금융·건강 정보, 상세 사건자료, 제3자의 개인정보 및 원본 문서를 입력하지 마십시오.</p>
-              <div className="consultation-notice"><ShieldCheck size={20} /><span>이 화면은 입력 검증용이며 정보가 저장되거나 전송되지 않습니다. 민감한 식별정보나 원본 문서는 입력하지 마세요.</span></div>
+              <div className="consultation-notice"><ShieldCheck size={20} /><span>시연용 화면으로 입력 정보는 저장되거나 전송되지 않습니다. 실제 개인정보 대신 가상의 정보만 입력해 주세요.</span></div>
               <p className="policy-link-note"><Link to="/privacy">개인정보처리방침 보기 <ArrowRight size={14} /></Link></p>
             </aside>
             <form className="consultation-form" onSubmit={handleSubmit} noValidate aria-describedby="form-status">
-              <div className="form-title"><h2>상담 항목 입력 시안</h2><span>* 필수 입력</span></div>
+              <div className="form-title"><h2>상담 항목 미리 살펴보기</h2><span>* 필수 입력</span></div>
               <FormControl id="subject" label="상담 분야" required error={errors.subject}>
                 {({ id, describedBy, invalid }) => <select id={id} value={form.subject} onChange={(event) => update('subject', event.target.value)} aria-invalid={invalid} aria-describedby={describedBy}><option value="">분야 선택</option>{SERVICES.map(({ slug, title }) => <option value={slug} key={slug}>{title}</option>)}</select>}
               </FormControl>
-              <FormControl id="name" label="이름" required error={errors.name} hint="상담에 필요한 최소한의 이름만 입력해 주세요.">
-                {({ id, describedBy, invalid }) => <input id={id} value={form.name} onChange={(event) => update('name', event.target.value)} maxLength={100} autoComplete="name" aria-invalid={invalid} aria-describedby={describedBy} />}
+              <FormControl id="name" label="이름" required error={errors.name} hint="검증을 위한 가상의 이름을 입력해 주세요.">
+                {({ id, describedBy, invalid }) => <input id={id} value={form.name} onChange={(event) => update('name', event.target.value)} maxLength={100} autoComplete="off" aria-invalid={invalid} aria-describedby={describedBy} />}
               </FormControl>
               <FormControl id="contact" label="연락 가능한 수단" required error={errors.contact}>
-                {({ id, describedBy, invalid }) => <div className="contact-input-group"><select aria-label="연락 수단 선택" value={form.channel} onChange={(event) => update('channel', event.target.value)}><option value="phone">전화</option><option value="email">이메일</option></select><input id={id} type={form.channel === 'email' ? 'email' : 'tel'} value={form.contact} onChange={(event) => update('contact', event.target.value)} autoComplete={form.channel === 'email' ? 'email' : 'tel'} aria-invalid={invalid} aria-describedby={describedBy} /></div>}
+                {({ id, describedBy, invalid }) => <div className="contact-input-group"><select aria-label="연락 수단 선택" value={form.channel} onChange={(event) => update('channel', event.target.value)}><option value="phone">전화</option><option value="email">이메일</option></select><input id={id} type={form.channel === 'email' ? 'email' : 'tel'} value={form.contact} onChange={(event) => update('contact', event.target.value)} autoComplete="off" aria-invalid={invalid} aria-describedby={describedBy} /></div>}
               </FormControl>
-              <FormControl id="message" label="상담 내용" required error={errors.message} hint="사안의 개요만 작성해 주세요. 첨부파일은 지원하지 않습니다.">
+              <FormControl id="message" label="상담 내용" required error={errors.message} hint="실제 사안이 아닌 가상의 내용을 입력해 주세요. 첨부파일은 지원하지 않습니다.">
                 {({ id, describedBy, invalid }) => <textarea id={id} rows={5} value={form.message} onChange={(event) => update('message', event.target.value)} maxLength={3000} aria-invalid={invalid} aria-describedby={describedBy} />}
               </FormControl>
               <label className="consent-control"><input id="consent" type="checkbox" checked={form.consent} onChange={(event) => update('consent', event.target.checked)} aria-invalid={Boolean(errors.consent)} /><span><strong>개인정보 수집·이용 동의 (문안 시안)</strong><br />실제 수집 항목·목적·보유기간·거부 시 영향은 운영 정책 승인 후 고지합니다. 이 체크는 화면 검토용이며 실제 동의로 처리되지 않고, 입력 정보는 저장·전송되지 않습니다.</span></label>
@@ -694,7 +712,7 @@ export function AdminDashboardPage() {
           <section className="admin-table-section"><div className="admin-section-heading"><div><p className="eyebrow">CONSULTATION</p><h2>최근 상담</h2></div><button type="button" disabled className="button button-secondary">전체 보기 <ChevronRight size={15} /></button></div>
             <div className="admin-table-tools"><label className="admin-search"><Search size={16} aria-hidden="true" /><input aria-label="상담 검색" placeholder="이름 또는 접수 번호 검색" disabled /></label><label className="admin-filter"><Filter size={15} aria-hidden="true" /><select aria-label="상담 상태 필터" disabled><option>전체 상태</option></select></label><span>검색·필터는 데이터 연결 후 사용 가능</span></div>
             <DataTable columns={columns} rows={[]} emptyMessage="표시할 상담 내역이 없습니다." /></section>
-          <section className="admin-table-section admin-approval-section"><div className="admin-section-heading"><div><p className="eyebrow">CONTENT REVIEW</p><h2>콘텐츠 검토</h2></div><span className="admin-data-state">데이터 미연결</span></div><EmptyState title="표시할 검토 항목이 없습니다." description="게시물과 구성원 정보가 연동되면 이 영역에서 검토합니다." /></section>
+          <section className="admin-table-section admin-approval-section"><div className="admin-section-heading"><div><p className="eyebrow">CONTENT REVIEW</p><h2>콘텐츠 검토</h2></div><span className="admin-data-state">데이터 미연결</span></div><EmptyState headingLevel={3} title="표시할 검토 항목이 없습니다." description="게시물과 구성원 정보가 연동되면 이 영역에서 검토합니다." /></section>
         </main>
       </div>
     </div>

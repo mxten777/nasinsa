@@ -1,0 +1,356 @@
+:root {
+  --pd4-forest: #102d23;
+  --pd4-deep: #1d4a38;
+  --pd4-sage: #95a89b;
+  --pd4-ivory: #f6f3ec;
+  --pd4-line: #d4dcd4;
+}
+
+.pd4-home-hero {
+  position: relative;
+  min-height: 660px;
+  background: var(--pd4-forest);
+}
+
+.pd4-home-hero .pd3-hero-photo {
+  width: min(54%, 820px);
+  background: #1b3a2d;
+}
+
+.pd4-home-hero .pd3-hero-photo::after {
+  background:
+    linear-gradient(90deg, var(--pd4-forest) 0%, rgb(16 45 35 / 88%) 18%, rgb(16 45 35 / 24%) 72%, rgb(16 45 35 / 8%) 100%),
+    linear-gradient(0deg, rgb(16 45 35 / 36%), transparent 58%);
+}
+
+.pd4-home-hero .home-hero-inner {
+  min-height: 660px;
+  padding-block: 86px 94px;
+}
+
+.pd4-home-hero .pd3-hero-copy {
+  width: 61%;
+  max-width: 690px;
+}
+
+.pd4-home-hero .pd3-hero-copy h1 {
+  max-width: 680px;
+  font-size: clamp(46px, 4.5vw, 64px);
+  line-height: 1.16;
+}
+
+.pd4-home-hero .pd3-hero-copy h1 span {
+  color: #dce5dc;
+}
+
+.pd4-home-hero .hero-description {
+  max-width: 560px;
+  line-height: 1.72;
+}
+
+.pd4-hero-rail {
+  position: absolute;
+  z-index: 3;
+  right: 28px;
+  bottom: 30px;
+  width: 270px;
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid rgb(245 242 234 / 28%);
+  background: rgb(16 45 35 / 78%);
+  color: #edf3ed;
+  backdrop-filter: blur(8px);
+}
+
+.pd4-hero-rail span {
+  color: #c7d5c9;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.pd4-hero-rail strong {
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.55;
+}
+
+.pd4-practice-strip {
+  background: var(--pd4-ivory);
+}
+
+.pd4-section {
+  position: relative;
+}
+
+.pd4-section .section-heading {
+  margin-bottom: 34px;
+}
+
+.pd4-section .section-heading h2 {
+  font-size: clamp(32px, 3.5vw, 46px);
+  line-height: 1.28;
+}
+
+.pd4-services .service-grid {
+  gap: 12px 64px;
+}
+
+.pd4-services .pd3-service-card {
+  min-height: 210px;
+  border-top-width: 1.5px;
+}
+
+.pd4-about {
+  background: var(--pd4-ivory);
+}
+
+.pd4-about .about-layout {
+  grid-template-columns: .82fr 1.18fr;
+  gap: 8%;
+}
+
+.pd4-about .pd3-about-mark {
+  min-height: 390px;
+  background:
+    linear-gradient(135deg, transparent 55%, rgb(255 255 255 / 5%) 55.2%, transparent 55.8%),
+    var(--pd4-forest);
+}
+
+.pd4-experts .official-member-home-list {
+  background: #fff;
+}
+
+.pd4-insights {
+  background: #fbfaf7;
+}
+
+.pd4-insights .insight-feature {
+  min-height: 190px;
+  background: var(--pd4-forest);
+}
+
+.pd4-insights .insight-feature-copy strong {
+  font-size: clamp(22px, 2.5vw, 32px);
+}
+
+.pd4-consultation {
+  padding-block: clamp(72px, 8vw, 110px);
+  background:
+    linear-gradient(135deg, transparent 0 72%, rgb(16 45 35 / 3%) 72.2% 72.6%, transparent 72.8%),
+    #fff;
+}
+
+.pd4-consultation .consult-steps {
+  margin-top: 36px;
+  background: #fff;
+}
+
+.pd4-consultation-cta {
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.site-header {
+  height: 76px;
+  background: var(--pd4-forest);
+}
+
+.brand-name {
+  gap: 3px;
+  font-family: var(--font-korean);
+}
+
+.brand-name strong {
+  font-weight: 700;
+}
+
+.desktop-navigation {
+  gap: clamp(16px, 2.2vw, 30px);
+}
+
+.header-consult-link {
+  min-width: 116px;
+  justify-content: center;
+  border: 1px solid rgb(246 243 236 / 72%);
+  background: transparent;
+  color: #f6f3ec;
+}
+
+.header-consult-link:hover {
+  background: #f6f3ec;
+  color: var(--pd4-forest);
+}
+
+.nav-link {
+  font-size: 15px;
+  font-weight: 520;
+}
+
+.nav-link.is-active {
+  box-shadow: inset 0 -2px #b7c6b9;
+}
+
+.button-primary {
+  border-radius: 0;
+}
+
+.site-footer {
+  background: #0d2820;
+}
+
+.footer-main {
+  gap: clamp(30px, 6vw, 70px);
+}
+
+@media (max-width: 1023px) {
+  .pd4-home-hero,
+  .pd4-home-hero .home-hero-inner {
+    min-height: 590px;
+  }
+
+  .pd4-home-hero .pd3-hero-copy {
+    width: 68%;
+  }
+
+  .pd4-home-hero .pd3-hero-copy h1 {
+    font-size: clamp(42px, 5.8vw, 54px);
+  }
+
+  .pd4-hero-rail {
+    width: 240px;
+  }
+
+  .pd4-about .about-layout {
+    gap: 6%;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    height: 68px;
+  }
+
+  .pd4-home-hero,
+  .pd4-home-hero .home-hero-inner {
+    min-height: 560px;
+  }
+
+  .pd4-home-hero .pd3-hero-photo {
+    width: 100%;
+  }
+
+  .pd4-home-hero .pd3-hero-photo::after {
+    background:
+      linear-gradient(90deg, rgb(16 45 35 / 96%) 0%, rgb(16 45 35 / 86%) 58%, rgb(16 45 35 / 62%) 100%),
+      linear-gradient(0deg, rgb(16 45 35 / 48%), transparent 58%);
+  }
+
+  .pd4-home-hero .home-hero-inner {
+    align-items: flex-start;
+    padding-block: 82px 110px;
+  }
+
+  .pd4-home-hero .pd3-hero-copy {
+    width: 100%;
+  }
+
+  .pd4-home-hero .pd3-hero-copy h1 {
+    max-width: 520px;
+    font-size: clamp(34px, 9.2vw, 43px);
+    line-height: 1.22;
+  }
+
+  .pd4-home-hero .hero-description {
+    max-width: 470px;
+    font-size: 15px;
+  }
+
+  .pd4-hero-rail {
+    right: 20px;
+    bottom: 18px;
+    left: 20px;
+    width: auto;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    padding: 12px 14px;
+  }
+
+  .pd4-hero-rail strong {
+    font-size: 12px;
+  }
+
+  .pd4-services .service-grid {
+    gap: 8px;
+  }
+
+  .pd4-section .section-heading h2 {
+    font-size: 31px;
+  }
+
+  .pd4-about .about-layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .pd4-about .pd3-about-mark {
+    min-height: 240px;
+  }
+
+  .pd4-experts .official-member-home-list {
+    grid-template-columns: 1fr;
+  }
+
+  .pd4-experts .official-member-home {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pd4-experts .official-member-home:last-child {
+    border-bottom: 0;
+  }
+
+  .pd4-consultation .consult-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .pd4-consultation .consult-steps > div {
+    min-height: 130px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pd4-consultation .consult-steps > div:last-child {
+    border-bottom: 0;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 430px) {
+  .pd4-home-hero,
+  .pd4-home-hero .home-hero-inner {
+    min-height: 590px;
+  }
+
+  .pd4-home-hero .home-hero-inner {
+    padding-top: 74px;
+  }
+
+  .pd4-home-hero .pd3-hero-copy h1 {
+    font-size: 35px;
+  }
+
+  .pd4-home-hero .hero-actions {
+    align-items: flex-start;
+  }
+
+  .pd4-hero-rail {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .pd4-services .service-grid {
+    grid-template-columns: 1fr;
+  }
+}

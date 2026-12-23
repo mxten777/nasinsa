@@ -3,7 +3,14 @@ import react from '@vitejs/plugin-react'
 import { createReadStream, existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const publicFiles = ['_redirects', 'favicon.svg', 'icons.svg', 'robots.txt', 'sitemap.xml']
+const publicFiles = [
+  '_redirects',
+  'favicon.svg',
+  'icons.svg',
+  'robots.txt',
+  'sitemap.xml',
+  'licenses/pretendard-OFL-1.1.txt',
+]
 const localHero = resolve('public', 'images', 'jeongyu-urban-architecture.jpg')
 
 export default defineConfig(({ command }) => ({
@@ -40,6 +47,13 @@ export default defineConfig(({ command }) => ({
       generateBundle() {
         for (const file of publicFiles) {
           this.emitFile({ type: 'asset', fileName: file, source: readFileSync(resolve('public', file)) })
+        }
+        for (const font of ['cormorant-garamond', 'geist']) {
+          this.emitFile({
+            type: 'asset',
+            fileName: `licenses/${font}-OFL-1.1.txt`,
+            source: readFileSync(resolve('node_modules', '@fontsource-variable', font, 'LICENSE')),
+          })
         }
       },
     },

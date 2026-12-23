@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import {
-  ScrollText, BookOpen, ChevronRight, Inbox, LayoutDashboard, LogOut, Settings2,
+  ScrollText, BookOpen, ChevronDown, ChevronLeft, ChevronRight, Inbox, LayoutDashboard, LogOut, Settings2,
   ShieldCheck, UserCog, UsersRound,
 } from 'lucide-react'
+import { Pagination } from '../components/premium/Primitives'
 import { TEST_ASSIGNEES, TEST_CASES, TEST_EXPERTS, TEST_INQUIRIES, TEST_INSIGHTS } from '../data/step06Fixtures'
+import '../admin-premium.css'
 
 const STATUS_LABELS = {
   received: '신규 접수',
@@ -13,6 +15,22 @@ const STATUS_LABELS = {
   awaiting_information: '추가 정보 요청',
   completed: '처리 완료',
   closed: '종결',
+}
+
+const DISPLAY_LABELS = {
+  draft: '초안',
+  review: '검토 중',
+  approved: '승인',
+  published: '게시',
+  archived: '보관',
+  withdrawn: '게시 중단',
+  column: '칼럼',
+  administrative_info: '행정정보',
+  resource: '자료실',
+  system_admin: '시스템 관리자',
+  operations_admin: '운영 관리자',
+  consultation_assignee: '상담 담당자',
+  content_admin: '콘텐츠 관리자',
 }
 
 function isDevAdminMode() {
@@ -32,13 +50,14 @@ export function AdminLoginPage() {
   return (
     <main className="admin-login-page">
       <section className="admin-login-card" aria-labelledby="admin-login-title">
+        <div className="admin-login-brand"><img src="/src/assets/official/jeongyu-logo.png" alt="행정사법인 정유 貞蕤" /></div>
         <p className="eyebrow">LOCAL TEST ONLY</p>
         <h1 id="admin-login-title">관리자 테스트 로그인</h1>
         <p>실제 Supabase 계정이나 운영 권한을 생성하지 않는 격리형 화면입니다.</p>
         <form onSubmit={login}>
           <label htmlFor="demo-role">테스트 역할</label>
           <select id="demo-role" value={role} onChange={(event) => setRole(event.target.value)}>
-            {TEST_ASSIGNEES.map((user) => <option key={user.role} value={user.role}>{user.role} · {user.name}</option>)}
+            {TEST_ASSIGNEES.map((user) => <option key={user.role} value={user.role}>{DISPLAY_LABELS[user.role]} · {user.name}</option>)}
           </select>
           <button className="button button-primary" type="submit">로컬 세션 시작</button>
         </form>
@@ -60,16 +79,18 @@ const NAV_ITEMS = [
   { to: '/admin/faqs', label: 'FAQ 관리', icon: BookOpen },
   { to: '/admin/settings', label: '홈페이지 설정', icon: Settings2 },
   { to: '/admin/users', label: '관리자·권한', icon: UserCog },
+  { to: '/admin/audit-log', label: '감사 기록', icon: ScrollText },
 ]
 
 export function AdminShell({ title, eyebrow, children }) {
   const location = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
   if (!isDevAdminMode()) return <Navigate to="/404" replace />
   return (
     <div className="admin-shell">
       <header className="admin-header">
         <Link to="/" className="brand-name">행정사법인 <strong>정유</strong></Link>
-        <span className="admin-environment"><i /> LOCAL TEST · REAL DATA DISCONNECTED</span>
+        <span className="admin-environment"><i /> 로컬 테스트 · 운영 데이터 미연결</span>
         <button className="admin-logout" type="button" onClick={() => {
           sessionStorage.removeItem('jeongyu_step06_demo_role')
           sessionStorage.removeItem('jeongyu_step06_demo_session')
@@ -78,17 +99,20 @@ export function AdminShell({ title, eyebrow, children }) {
       </header>
       <div className="admin-body">
         <aside className="admin-sidebar">
-          <p className="eyebrow">STEP 06 TEST CENTER</p>
-          <nav aria-label="관리자 메뉴">
+          <p className="eyebrow">업무 메뉴</p>
+          <button className="admin-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="admin-menu" onClick={() => setMenuOpen((open) => !open)}>
+            업무 메뉴 <ChevronDown size={18} aria-hidden="true" />
+          </button>
+          <nav id="admin-menu" className={menuOpen ? 'is-open' : ''} aria-label="관리자 메뉴">
             {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
-              const active = location.pathname === to
-              return <Link key={to} to={to} className={active ? 'admin-nav-active' : ''} aria-current={active ? 'page' : undefined}><Icon size={17} />{label}</Link>
+              const active = location.pathname === to || (to === '/admin/consultations' && location.pathname.startsWith(`${to}/`))
+              return <Link key={to} to={to} onClick={() => setMenuOpen(false)} className={active ? 'admin-nav-active' : ''} aria-current={active ? 'page' : undefined}><Icon size={17} aria-hidden="true" />{label}</Link>
             })}
           </nav>
           <p className="admin-sidebar-note">테스트 식별자만 사용합니다. 운영 데이터·외부 발송을 연결하지 않습니다.</p>
         </aside>
         <main className="admin-main">
-          <div className="admin-preview-banner"><ShieldCheck size={18} /><span><strong>격리 테스트 화면</strong> — 인증·RLS는 STEP 06 모의 검증 상태입니다.</span></div>
+          <div className="admin-preview-banner"><ShieldCheck size={18} aria-hidden="true" /><span><strong>로컬 테스트 화면</strong> — 실제 인증 및 운영 데이터에 연결되지 않습니다.</span></div>
           <div className="admin-page-heading"><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div></div>
           {children}
         </main>
@@ -102,7 +126,7 @@ export function AdminDashboardPage() {
     <AdminShell title="업무 현황" eyebrow="OVERVIEW">
       <div className="admin-metrics">
         {[['신규 접수', '7'], ['진행 중', '12'], ['검토 대기', '8'], ['미배정', '4']].map(([label, value]) => (
-          <article key={label}><span>{label}</span><strong>{value}</strong><small>TEST fixture</small></article>
+          <article key={label}><span>{label}</span><strong>{value}</strong><small>시연 데이터</small></article>
         ))}
       </div>
       <section className="admin-table-section">
@@ -115,13 +139,13 @@ export function AdminDashboardPage() {
 
 function InquiryTable({ rows }) {
   return (
-    <div className="data-table-wrap">
+    <div className="data-table-wrap" role="region" aria-label="상담 목록" tabIndex={0}>
       <table className="data-table">
         <thead><tr><th>접수 번호</th><th>분야</th><th>상태</th><th>담당자</th><th>상세</th></tr></thead>
         <tbody>{rows.map((row) => (
           <tr key={row.id}>
-            <td>{row.id}</td><td>{row.area}</td><td>{STATUS_LABELS[row.status]}</td><td>{row.assignee}</td>
-            <td><Link className="text-link" to={`/admin/consultations/${row.id}`}>열기</Link></td>
+            <td data-label="접수 번호">{row.id}</td><td data-label="분야">{row.area}</td><td data-label="상태"><span className={`admin-status admin-status-${row.status}`}>{STATUS_LABELS[row.status]}</span></td><td data-label="담당자">{row.assignee}</td>
+            <td data-label="상세"><Link className="text-link" to={`/admin/consultations/${row.id}`}>열기</Link></td>
           </tr>
         ))}</tbody>
       </table>
@@ -132,17 +156,23 @@ function InquiryTable({ rows }) {
 export function ConsultationListPage() {
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('')
+  const [page, setPage] = useState(1)
   const rows = useMemo(() => TEST_INQUIRIES.filter((row) =>
     (!query || `${row.id} ${row.applicant}`.includes(query)) && (!status || row.status === status)
   ), [query, status])
+  const pages = Math.max(1, Math.ceil(rows.length / 10))
+  const pageRows = rows.slice((page - 1) * 10, page * 10)
   return (
     <AdminShell title="상담 관리" eyebrow="CONSULTATIONS">
-      <section className="admin-table-section">
+      <section className="admin-table-section admin-consultation-list">
         <div className="admin-table-tools">
-          <label className="admin-search"><Inbox size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="TEST 접수번호 또는 이름" /></label>
-          <label className="admin-filter"><select value={status} onChange={(event) => setStatus(event.target.value)}><option value="">전체 상태</option>{Object.entries(STATUS_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+          <label className="admin-search"><Inbox size={16} aria-hidden="true" /><input aria-label="접수 번호 또는 이름 검색" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1) }} placeholder="TEST 접수번호 또는 이름" /></label>
+          <label className="admin-filter"><select aria-label="상태 필터" value={status} onChange={(event) => { setStatus(event.target.value); setPage(1) }}><option value="">전체 상태</option>{Object.entries(STATUS_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
         </div>
-        <InquiryTable rows={rows} />
+        <p className="admin-result-count" aria-live="polite">총 {rows.length}건</p>
+        <InquiryTable rows={pageRows} />
+        {rows.length === 0 && <p className="admin-empty">조건에 맞는 상담이 없습니다.</p>}
+        <Pagination page={page} pages={pages} onPageChange={setPage} />
       </section>
     </AdminShell>
   )
@@ -156,6 +186,7 @@ export function ConsultationDetailPage() {
   const [message, setMessage] = useState('')
   return (
     <AdminShell title="상담 상세" eyebrow={id}>
+      <Link to="/admin/consultations" className="admin-back-link"><ChevronLeft size={17} aria-hidden="true" />상담 목록으로</Link>
       <div className="admin-detail-grid">
         <section className="admin-detail-card"><p className="eyebrow">TEST RECORD</p><h2>{inquiry.id}</h2><dl><dt>신청자</dt><dd>{inquiry.applicant}</dd><dt>분야</dt><dd>{inquiry.area}</dd><dt>접수 시각</dt><dd>{inquiry.receivedAt}</dd><dt>연락처</dt><dd>TEST 번호 미보유</dd></dl></section>
         <section className="admin-detail-card"><p className="eyebrow">WORKFLOW</p>
@@ -172,14 +203,14 @@ export function ConsultationDetailPage() {
 function GenericAdminPage({ title, eyebrow, columns, rows }) {
   return (
     <AdminShell title={title} eyebrow={eyebrow}>
-      <section className="admin-table-section"><InquiryTableLike columns={columns} rows={rows} /></section>
+      <section className="admin-table-section"><InquiryTableLike title={title} columns={columns} rows={rows} /></section>
     </AdminShell>
   )
 }
 
-function InquiryTableLike({ columns, rows }) {
+function InquiryTableLike({ title, columns, rows }) {
   return (
-    <div className="data-table-wrap"><table className="data-table"><thead><tr>{columns.map((column) => <th key={column}>{column}</th>)}</tr></thead><tbody>{rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>
+    <div className="data-table-wrap" role="region" aria-label={`${title} 목록`} tabIndex={0}><table className="data-table"><thead><tr>{columns.map((column) => <th key={column}>{column}</th>)}</tr></thead><tbody>{rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex} data-label={columns[cellIndex]}>{columns[cellIndex].includes('상태') ? <span className={`admin-status${DISPLAY_LABELS[cell] ? ` admin-status-${cell}` : ''}`}>{DISPLAY_LABELS[cell] ?? cell}</span> : DISPLAY_LABELS[cell] ?? cell}</td>)}</tr>)}</tbody></table></div>
   )
 }
 

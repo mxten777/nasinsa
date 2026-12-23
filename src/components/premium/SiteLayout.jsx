@@ -11,11 +11,11 @@ const NAV_ITEMS = [
   { label: '고객센터', to: '/faq' },
 ]
 
-function BrandLink() {
+function BrandLink({ officialLogo: useOfficialLogo = false }) {
   return (
-    <Link className="brand-link" to="/" aria-label="행정사법인 정유 홈">
-      {import.meta.env.DEV
-        ? <img className="official-logo-demo" src="https://contents.sixshop.com/uploadedFiles/279357/default/image_1792547278213.png" alt="" />
+    <Link className={`brand-link${useOfficialLogo ? ' brand-link-official' : ''}`} to="/" aria-label="행정사법인 정유貞蕤 홈">
+      {useOfficialLogo && import.meta.env.DEV
+        ? <img className="brand-logo" src="/src/assets/official/jeongyu-logo.png" alt="행정사법인 貞蕤" />
         : <span className="brand-name">행정사법인 <strong>정유</strong><span className="brand-ideograph">貞蕤</span></span>}
     </Link>
   )
@@ -29,7 +29,7 @@ function DesktopNavigation() {
   )
 }
 
-function MobileNavigation({ open, onClose }) {
+function MobileNavigation({ open, onClose, officialLogo }) {
   const dialogRef = useRef(null)
   useEffect(() => {
     const dialog = dialogRef.current
@@ -40,7 +40,7 @@ function MobileNavigation({ open, onClose }) {
   return (
     <dialog ref={dialogRef} className="mobile-navigation-dialog" onClose={onClose} aria-label="모바일 메뉴">
       <div className="mobile-navigation-panel">
-        <div className="mobile-navigation-top"><BrandLink /><button type="button" className="icon-button" onClick={() => dialogRef.current?.close()} aria-label="메뉴 닫기"><X /></button></div>
+        <div className="mobile-navigation-top"><BrandLink officialLogo={officialLogo} /><button type="button" className="icon-button" onClick={() => dialogRef.current?.close()} aria-label="메뉴 닫기"><X /></button></div>
         <nav aria-label="모바일 주 메뉴">
           {NAV_ITEMS.map((item) => <NavLink key={item.to} to={item.to} onClick={() => dialogRef.current?.close()}>{item.label}<ArrowUpRight size={18} aria-hidden="true" /></NavLink>)}
         </nav>
@@ -50,28 +50,28 @@ function MobileNavigation({ open, onClose }) {
   )
 }
 
-export function Header() {
+export function Header({ officialLogo = false }) {
   const [menuOpen, setMenuOpen] = useState(false)
   return (
     <header className="site-header">
       <Container className="site-header-inner">
-        <BrandLink />
+        <BrandLink officialLogo={officialLogo} />
         <DesktopNavigation />
         <Link to="/consultation" className="header-consult-link">상담 안내 <ArrowUpRight size={15} aria-hidden="true" /></Link>
         <button type="button" className="icon-button mobile-menu-trigger" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-label="메뉴 열기"><Menu /></button>
       </Container>
-      <MobileNavigation open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileNavigation open={menuOpen} onClose={() => setMenuOpen(false)} officialLogo={officialLogo} />
     </header>
   )
 }
 
-export function Footer() {
+export function Footer({ officialLogo = false }) {
   return (
     <footer className="site-footer">
       <Container>
         <div className="footer-main">
           <div className="footer-brand">
-            <BrandLink />
+            <BrandLink officialLogo={officialLogo} />
             <p>행정의 현장과 제도를 함께 살펴봅니다.</p>
           </div>
           <div className="footer-nav">
@@ -88,7 +88,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} 행정사법인 정유</span>
-          <span>고객 시연용 MVP · 개인정보 미수집·미저장</span>
+          <span>고객 시연용 MVP · 개인정보 미수집·미저장·미전송</span>
           <span>행정의 현장과 제도를 함께 살핍니다.</span>
         </div>
       </Container>
@@ -96,6 +96,6 @@ export function Footer() {
   )
 }
 
-export default function SiteLayout({ children }) {
-  return <><a className="skip-link" href="#main-content">본문으로 건너뛰기</a><Header />{children}<Footer /></>
+export default function SiteLayout({ children, officialLogo = true }) {
+  return <><a className="skip-link" href="#main-content">본문으로 건너뛰기</a><Header officialLogo={officialLogo} />{children}<Footer officialLogo={officialLogo} /></>
 }
