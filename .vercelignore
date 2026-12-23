@@ -11,7 +11,11 @@ JEONGYU_FINAL_BUSINESS_PROPOSAL_SOURCE/
 JEONGYU_STEP10_FINAL_CAPTURE/
 .githooks/
 public/images/
-src/assets/official/
+src/assets/official/*
+!src/assets/official/jeongyu-logo.png
+!src/assets/official/member-lee-jaecheol.jpeg
+!src/assets/official/member-kim-heegyum.png
+!src/assets/official/member-park-shinhwan.png
 src/assets/hero.png
 src/pages/PrivacyReviewPage.jsx
 *.zip
