@@ -129,14 +129,20 @@ try {
     assert.ok(width <= 720, `720px reflow-equivalent overflow: ${route}`)
   }
 
-  for (const [route, count] of [['/', 3], ['/experts', 3], ['/experts/lee-jaecheol', 1], ['/experts/kim-heegyum', 1], ['/experts/park-shinhwan', 1]]) {
+  const memberPhotos = ['lee-jaecheol', 'kim-heegyum', 'park-shinhwan']
+  for (const [route, members] of [['/', memberPhotos], ['/experts', memberPhotos], ...memberPhotos.map((slug) => [`/experts/${slug}`, [slug]])]) {
     await page.goto(new URL(route, baseUrl).toString(), { waitUntil: 'domcontentloaded' })
     await page.locator('main h1').waitFor()
-    assert.equal(await page.locator('.pd3-member-photo').count(), count, `Portrait slots on ${route}`)
-    assert.equal(await page.locator('img.pd3-member-photo').count(), development ? count : 0, `Portrait exposure on ${route}`)
-    assert.equal(await page.locator('.pd3-member-photo-private').count(), development ? 0 : count, `Portrait restrictions on ${route}`)
+    assert.equal(await page.locator('img.pd3-member-photo').count(), members.length, `Portraits on ${route}`)
+    assert.equal(await page.locator('.pd3-member-photo-private').count(), 0, `Unexpected restricted portrait on ${route}`)
+    const sources = await page.locator('img.pd3-member-photo').evaluateAll((images) => images.map((image) => image.src))
+    for (const member of members) assert.ok(sources.some((src) => src.includes(`member-${member}`)), `Missing portrait for ${member} on ${route}`)
     for (const selector of ['.site-header-inner', '.site-footer', '.mobile-navigation-dialog']) {
-      assert.equal(await page.locator(`${selector} img.brand-logo`).count(), development ? 1 : 0, `Logo exposure in ${selector} on ${route}`)
+      const logo = page.locator(`${selector} img.brand-logo`)
+      assert.equal(await logo.count(), 1, `Logo in ${selector} on ${route}`)
+      assert.match(await logo.getAttribute('src'), /jeongyu-logo/)
+      await logo.evaluate((element) => element.decode())
+      assert.ok(await logo.evaluate((element) => element.naturalWidth > 0), `Logo failed to load in ${selector} on ${route}`)
     }
     assert.equal(await page.locator('.site-header-inner').getByRole('link', { name: '행정사법인 정유貞蕤 홈' }).count(), 1)
     for (const image of await page.locator('img.pd3-member-photo').all()) {

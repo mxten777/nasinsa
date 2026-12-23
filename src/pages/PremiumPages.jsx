@@ -98,9 +98,7 @@ function usePageTitle(title, description = '행정사법인 정유의 공식 업
 }
 
 function OfficialPortrait({ member, variant = 'card' }) {
-  return import.meta.env.DEV
-    ? <img className={`pd3-member-photo pd3-member-photo-${variant}`} src={member.imageSource} alt={`${member.name} ${member.title}`} loading="lazy" />
-    : <div className={`pd3-member-photo pd3-member-photo-${variant} pd3-member-photo-private`} role="img" aria-label="공식 사진 공개 승인 대기"><span>공식 사진<br />공개 승인 후 게시</span></div>
+  return <img className={`pd3-member-photo pd3-member-photo-${variant}`} src={member.imageSource} alt={`${member.name} ${member.title}`} loading="lazy" />
 }
 
 function ServiceGrid({ cards = SERVICES }) {

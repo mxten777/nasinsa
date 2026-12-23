@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Container } from './Primitives'
+import officialLogo from '../../assets/official/jeongyu-logo.png'
 
 const NAV_ITEMS = [
   { label: '법인소개', to: '/about' },
@@ -14,8 +15,8 @@ const NAV_ITEMS = [
 function BrandLink({ officialLogo: useOfficialLogo = false }) {
   return (
     <Link className={`brand-link${useOfficialLogo ? ' brand-link-official' : ''}`} to="/" aria-label="행정사법인 정유貞蕤 홈">
-      {useOfficialLogo && import.meta.env.DEV
-        ? <img className="brand-logo" src="/src/assets/official/jeongyu-logo.png" alt="행정사법인 貞蕤" />
+      {useOfficialLogo
+        ? <img className="brand-logo" src={officialLogo} alt="행정사법인 貞蕤" />
         : <span className="brand-name">행정사법인 <strong>정유</strong><span className="brand-ideograph">貞蕤</span></span>}
     </Link>
   )
